@@ -1,0 +1,15 @@
+/* Full-screen native-app presentation (no phone bezel / demo toolbar) */
+html, body { margin:0; height:100%; background:#F8FAFC; overscroll-behavior:none; -webkit-tap-highlight-color:transparent; }
+body.app-mode { min-height:100vh; display:block; }
+body.app-mode #mainAppContainer { height:100%; overflow:hidden; }
+body.app-mode .app-root { height:100vh; height:100dvh; padding:0; }
+body.app-mode .iphone-frame {
+  width:100vw; height:100vh; height:100dvh; border-radius:0; box-shadow:none; background:var(--bg-app);
+}
+body.app-mode .screen-viewport { scroll-behavior:auto; -webkit-overflow-scrolling:touch; }
+body.app-mode .bottom-nav { position:relative; flex-shrink:0; }
+body.app-mode .toast-notice { top:12px; z-index:200; }
+body.app-mode input, body.app-mode textarea, body.app-mode select {
+  -webkit-user-select:text; user-select:text; font-size:16px;
+}
+body.app-mode button { -webkit-user-select:none; user-select:none; }

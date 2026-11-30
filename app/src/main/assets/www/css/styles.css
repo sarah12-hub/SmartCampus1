@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Smart Campus Mobile App - Design System & Layout Styles
+   Tailored for 390 x 844 px Mobile Layout + Figma Artboard Canvas
+   ========================================================================== */
+
+:root {
+  /* Design Tokens */
+  --primary-navy: #0A192F;
+  --primary-navy-dark: #071120;
+  --primary-navy-light: #162C4E;
+  --secondary-blue: #2563EB;
+  --secondary-blue-hover: #1D4ED8;
+  --secondary-blue-light: #EFF6FF;
+  --accent-teal: #0D9488;
+  --accent-teal-light: #F0FDFA;
+  --accent-cyan: #06B6D4;
+  
+  --bg-app: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --text-sub: #475569;
+  
+  --border-subtle: #E2E8F0;
+  --border-focus: #3B82F6;
+  
+  --status-success: #10B981;
+  --status-warning: #F59E0B;
+  --status-danger: #EF4444;
+  --status-info: #3B82F6;
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  
+  --shadow-card: 0 4px 12px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 20px 30px -10px rgba(10, 25, 47, 0.2);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #0F172A;
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Mobile Frame Container */
+.device-container {
+  perspective: 1200px;
+}
+
+.iphone-frame {
+  width: 390px;
+  height: 844px;
+  border-radius: 50px;
+  background-color: var(--bg-app);
+  box-shadow: 
+    0 0 0 10px #1E293B,
+    0 0 0 12px #334155,
+    0 30px 70px -10px rgba(0, 0, 0, 0.6),
+    0 50px 100px -20px rgba(15, 23, 42, 0.4);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+/* Dynamic Island */
+.dynamic-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 115px;
+  height: 28px;
+  background-color: #000000;
+  border-radius: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  pointer-events: none;
+}
+
+.island-camera {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #1e293b, #050b14);
+}
+
+.island-sensor {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0d1520;
+}
+
+/* Status Bar */
+.ios-status-bar {
+  height: 44px;
+  width: 100%;
+  padding: 12px 24px 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 90;
+  flex-shrink: 0;
+}
+
+.ios-status-bar.dark-text {
+  color: #0F172A;
+}
+
+.ios-status-bar.light-text {
+  color: #FFFFFF;
+}
+
+/* Screen Content Viewport */
+.screen-viewport {
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+  padding-bottom: 20px;
+}
+
+/* iOS Home Indicator */
+.home-indicator-bar {
+  height: 24px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  pointer-events: none;
+  z-index: 80;
+}
+
+.home-indicator-pill {
+  width: 134px;
+  height: 4.5px;
+  background-color: #0F172A;
+  border-radius: 100px;
+  opacity: 0.65;
+}
+
+.home-indicator-pill.light {
+  background-color: #FFFFFF;
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 12px 6px 12px;
+  z-index: 70;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #64748B;
+  font-size: 10px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+.nav-item:hover {
+  color: var(--secondary-blue);
+}
+
+.nav-item.active {
+  color: var(--secondary-blue);
+  font-weight: 600;
+}
+
+.nav-item.active .nav-icon-wrapper {
+  background-color: var(--secondary-blue-light);
+  color: var(--secondary-blue);
+  border-radius: 12px;
+}
+
+.nav-icon-wrapper {
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.nav-badge {
+  position: absolute;
+  top: 1px;
+  right: 12px;
+  background-color: #EF4444;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid white;
+}
+
+/* Mobile Screen Card Base */
+.campus-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campus-card:active {
+  transform: scale(0.99);
+}
+
+/* Screen Header Bar */
+.screen-header {
+  padding: 10px 18px 14px 18px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--secondary-blue);
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary-blue-hover);
+}
+
+.btn-secondary {
+  background-color: #F1F5F9;
+  color: #334155;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: #E2E8F0;
+}
+
+.btn-navy {
+  background-color: var(--primary-navy);
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Form Input */
+.campus-input {
+  width: 100%;
+  background-color: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: #0F172A;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.campus-input:focus {
+  border-color: var(--secondary-blue);
+  background-color: #FFFFFF;
+}
+
+/* Status Badges */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-present {
+  background-color: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+}
+.badge-absent {
+  background-color: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+}
+.badge-late {
+  background-color: #FFFBEB;
+  color: #D97706;
+  border: 1px solid #FDE68A;
+}
+
+/* Canvas Mode (Figma Style All Screens Display) */
+.canvas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+  gap: 40px;
+  padding: 40px;
+}
+
+.canvas-frame-card {
+  width: 390px;
+  height: 844px;
+  background: var(--bg-app);
+  border-radius: 36px;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+  border: 2px solid #334155;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-frame-header {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #94A3B8;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Toast Notification Overlay */
+.toast-notice {
+  position: absolute;
+  top: 55px;
+  left: 16px;
+  right: 16px;
+  background: rgba(15, 23, 42, 0.95);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  z-index: 200;
+  animation: slideDownToast 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDownToast {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Pulsing Dots */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10B981;
+  position: relative;
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background-color: #10B981;
+  animation: pulseDot 2s infinite ease-out;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(3); opacity: 0; }
+}

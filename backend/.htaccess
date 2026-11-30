@@ -1,0 +1,4 @@
+# Keep internal PHP files private; only api/index.php is meant to be called.
+<FilesMatch "^(lib|config)\.php$">
+  Require all denied
+</FilesMatch>
